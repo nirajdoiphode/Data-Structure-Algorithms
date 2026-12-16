@@ -1,0 +1,29 @@
+package PracticeExamples;
+
+public class KadanesAlgorithm {
+    public static void main(String[] args) {
+        int arr[]={-2,-3,4,-1,-2,1,5,-3};
+        int sum=0;
+        int maxi=Integer.MIN_VALUE;
+        int start=-1; int end=-1;
+        for(int i=0;i<arr.length;i++)
+        {
+            if(sum==0)
+            {
+                start=i;
+            }
+            sum=sum+arr[i];
+            if(sum>maxi)
+            {
+                maxi=sum;
+                end=i;
+            }
+            if (sum<0)
+            {
+                sum=0;
+            }
+        }
+        System.out.println(maxi);
+        System.out.println("Indexes:  "+start+", "+end);
+    }
+}
